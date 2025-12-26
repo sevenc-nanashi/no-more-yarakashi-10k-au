@@ -1,0 +1,2 @@
+class Mydata < ApplicationRecord
+end

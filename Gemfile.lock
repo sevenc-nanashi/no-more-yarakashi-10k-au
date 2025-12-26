@@ -179,6 +179,7 @@ GEM
     pg (1.6.2-x86_64-linux-musl)
     pp (0.6.3)
       prettyprint
+    prettier_print (1.2.1)
     prettyprint (0.2.0)
     prism (1.7.0)
     psych (5.3.1)
@@ -289,6 +290,8 @@ GEM
       net-ssh (>= 2.8.0)
       ostruct
     stringio (3.2.0)
+    syntax_tree (6.3.0)
+      prettier_print (>= 1.2.0)
     thor (1.4.0)
     thruster (0.1.17)
     thruster (0.1.17-aarch64-linux)
@@ -331,6 +334,7 @@ DEPENDENCIES
   solid_cable
   solid_cache
   solid_queue
+  syntax_tree (~> 6.3)
   thruster
   tzinfo-data
 

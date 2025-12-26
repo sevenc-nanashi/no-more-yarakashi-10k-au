@@ -47,3 +47,5 @@ group :development, :test do
 end
 
 gem "dotenv-rails", "~> 3.2"
+
+gem "syntax_tree", "~> 6.3"
