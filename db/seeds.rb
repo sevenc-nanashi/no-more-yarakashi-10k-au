@@ -10,22 +10,20 @@
 
 require "securerandom"
 
-puts "Seeding Mydata with 1,000,000 records. This may take a while..."
-# 1000000.times do
-#   Mydata.find_or_create_by!(
-#     text: SecureRandom.hex(10),
-#     int1: rand(1..100000),
-#     int2: rand(1..100000)
-#   )
-# end
-Mydata.insert_all(
-  Array.new(1_000_000) do
-    {
+puts "Seeding Mydata with 5,000,000 records. This may take a while..."
+max_records = 5_000_000
+batch_size = 100_000
+
+Mydata.delete_all
+(0...max_records / batch_size).each do |batch_index|
+  records = []
+  (0...batch_size).each do |i|
+    records << {
       text: SecureRandom.hex(10),
-      int1: rand(1..100_000),
-      int2: rand(1..100_000),
-      created_at: Time.now,
-      updated_at: Time.now
+      int1: batch_index * batch_size + i,
+      int2: rand(1..1_000_000)
     }
   end
-)
+  Mydata.insert_all(records)
+  puts "Inserted #{(batch_index + 1) * batch_size} / #{max_records} records..."
+end
