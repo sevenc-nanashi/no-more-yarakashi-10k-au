@@ -5,5 +5,9 @@ services:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
+    command:
+      - postgres
+      - -c
+      - log_min_duration_statement=${PG_SLOW_QUERY_MS:-1000}
     ports:
       - "5432:5432"
