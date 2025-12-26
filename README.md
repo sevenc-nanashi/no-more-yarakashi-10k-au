@@ -16,13 +16,13 @@ rails db:seed
 その後、`docker compose logs -f postgres`でログを監視しながら、別のターミナルで以下のコマンドを実行します。
 
 ```bash
-curl localhost:3000/list_data_bad?limit=100000000 -o /dev/null
+curl localhost:3000/list_data_bad
 ```
 
 すると、PostgreSQLのログに以下のようなクエリログが出力されます。
 
 ```
-postgres-1  | 2025-12-26 13:19:54.388 UTC [195] LOG:  duration: 4128.191 ms  statement: SELECT "mydata".* FROM "mydata" WHERE (text LIKE '%%') ORDER BY "mydata"."int1" ASC LIMIT 100000000 /*action='list_data_bad',application='NoMoreYarakashi10kAu',controller='application'*/
+postgres-1  | 2025-12-26 13:43:20.462 UTC [104] LOG:  duration: 3891.074 ms  statement: SELECT "mydata".* FROM "mydata" WHERE (text LIKE '%%') ORDER BY "mydata"."int1" ASC /*action='list_data_bad',application='NoMoreYarakashi10kAu',controller='application'*/
 ```
 
 `action='list_data_bad'`の部分があることで、どのアクションで実行されたクエリなのかがわかります。
